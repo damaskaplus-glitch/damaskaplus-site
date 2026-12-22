@@ -32,6 +32,8 @@ SERIES = {
                "about": "ننزل إلى الشارع ونسأل الناس أسئلة محددة، ونسمع إجاباتهم كما هي. كل اثنين."},
     "changed": {"name": "شو تغيّر", "tag": "#شو_تغير", "slug": "what-changed", "day": "الخميس", "every": "كل خميس", "wd": 3,
                 "about": "نقارن بين ما كان في عهد النظام البائد وما صار بعد التحرير، في مختلف جوانب الحياة. كل خميس."},
+    "here": {"name": "كان هنا", "tag": "#كان_هنا", "slug": "was-here", "day": "دوري", "every": "من الفضاء عبر السنوات", "logo": "kan-huna.webp",
+             "about": "المكان السوري نفسه من الفضاء عبر السنوات، من عام 2010 حتى أحدث صورة متاحة: ما الذي بقي منه وما الذي اختفى؟ ابحث عن شارعك أو مدرستك، وأرسلها إلى أهلك وجيرانك."},
     "numbers": {"name": "سوريا بالأرقام", "tag": "#سوريا_بالارقام", "slug": "syria-in-numbers", "day": "دوري", "every": "إنفوغرافات",
                 "about": "إحصائيات رسمية ومجتمعية وثقافية من داخل سوريا، في إنفوغراف يُقرأ بنظرة."},
     "maps": {"name": "خرائط سوريا", "tag": "#خرائط_سوريا", "slug": "syria-maps", "day": "دوري", "every": "خرائط",
@@ -428,6 +430,12 @@ section.blk .next{margin:0 0 24px}
 .sub{font-size:22px;margin:8px 0 14px}
 .grid.wide{grid-template-columns:repeat(auto-fill,minmax(320px,1fr))}
 .grid.wide .card .th{aspect-ratio:16/9}
+.slogo{line-height:0}.slogo img{width:min(300px,64vw);height:auto}
+h1.slogo img{width:min(440px,86vw)}
+.soon{background:var(--panel);border:1px solid var(--card);border-radius:20px;padding:32px;display:flex;flex-wrap:wrap;gap:32px;align-items:center}
+.soon .slogo{margin:0;flex:0 1 auto}.soon .slogo img{width:min(400px,72vw)}
+.soon .tx{flex:1 1 320px;min-width:0;display:flex;flex-direction:column;gap:14px;align-items:flex-start}
+.soon p{margin:0;font-size:18px;color:var(--muted)}
 @media (prefers-reduced-motion:reduce){.slider .track{transition:none}}
 @media (max-width:640px){
  .slider{padding:24px 0 12px}.slider .slide .wrap{gap:20px}
@@ -542,6 +550,17 @@ def card(p, show_series=True):
     return (f'<a class="card" href="{p["href"]}"><div class="th">{th}<span class="chip">{E(label)}</span></div>'
             f'<h3>{E(p["title"])}</h3>{tm}</a>')
 
+def series_title(s, tag):
+    if s.get("logo"):
+        return f'<{tag} class="slogo"><img src="/{s["logo"]}" alt="{E(s["name"])}" width="720" height="268"></{tag}>'
+    return T(s["name"], tag)
+
+def soon(s):
+    """Home-page band for a series that has no episodes yet."""
+    return (f'<section class="blk"><div class="wrap"><div class="soon">{series_title(s, "h2")}'
+            f'<div class="tx"><span class="tag">سلسلة جديدة · قريباً</span><p>{E(s["about"])}</p>'
+            f'<a class="btn o" href="/{s["slug"]}/">عن السلسلة</a></div></div></div></section>')
+
 def sched():
     rows = "".join(f'<a href="/{s["slug"]}/"><b>{s["every"]}</b><span>{E(s["name"])}</span></a>'
                    for k, s in SERIES.items() if s["day"] != "دوري")
@@ -627,7 +646,8 @@ def home(posts):
                 + '</section>' + SLIDER_JS)
     else:
         hero = f"""<section class="hero"><div class="wrap"><div class="txt"><span class="tag">قريباً</span>{T("منصة سورية للإعلام الحر", "h1")}<p>{E(BIO)}</p></div></div></section>"""
-    reels = [p for p in posts if p["kind"] == "ريل" and p["id"] not in used and p["series"] != "tips"][:10]
+    reels = [p for p in posts if p["kind"] == "ريل" and p["id"] not in used and p["series"] not in ("tips", "here")][:10]
+    here = [p for p in posts if p["series"] == "here"][:12]
     tips = [p for p in posts if p["series"] == "tips"][:12]
     nums = [p for p in posts if p["series"] == "numbers"][:12]
     albums = [p for p in posts if p["kind"] == "ألبوم" and p["series"] != "maps"][:12]
@@ -635,6 +655,10 @@ def home(posts):
     body = hero
     if reels:
         body += row(T("أحدث الفيديوهات", "h2"), '<a href="/all/#فيديو">عرض الكل</a>', [card(p) for p in reels], "reels")
+    if here:
+        body += row(series_title(SERIES["here"], "h2"), '<a href="/was-here/">كل الحلقات</a>', [card(p, False) for p in here], "reels")
+    else:
+        body += soon(SERIES["here"])
     if tips:
         body += row(T("معلومة تهمك", "h2"), '<a href="/good-to-know/">كل الحلقات</a>', [card(p, False) for p in tips], "reels")
     if nums:
@@ -739,7 +763,7 @@ def series_page(key, posts):
     if "wd" in s:
         grid = next_episode(s) + grid
     body = (f'<section class="blk"><div class="wrap"><span class="tag">{s["every"]}</span>'
-            f'<div class="head" style="margin-top:12px">{T(s["name"], "h1")}</div><p class="lead">{E(s["about"])}</p>{grid}</div></section>'
+            f'<div class="head" style="margin-top:12px">{series_title(s, "h1")}</div><p class="lead">{E(s["about"])}</p>{grid}</div></section>'
             f'<div style="height:48px"></div>')
     page(f"/{s['slug']}/", s["name"], body, desc=s["about"], current=f"/{s['slug']}/",
          image=eps[0]["thumb"] if eps else None)
@@ -841,7 +865,7 @@ def main():
     OT = Outliner()
     shutil.rmtree(OUT, ignore_errors=True)
     os.makedirs(OUT)
-    for f in ("logo.svg", "logo.png", "share.png", "favicon.svg", "CNAME"):
+    for f in ("logo.svg", "logo.png", "share.png", "favicon.svg", "kan-huna.webp", "CNAME"):
         if os.path.exists(os.path.join(ROOT, f)):
             shutil.copy(os.path.join(ROOT, f), OUT)
     if os.path.isdir(MEDIA):
