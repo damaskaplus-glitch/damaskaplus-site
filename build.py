@@ -40,7 +40,7 @@ SERIES = {
                 "about": "إحصائيات رسمية ومجتمعية وثقافية من داخل سوريا، في إنفوغراف يُقرأ بنظرة."},
     "maps": {"name": "خرائط سوريا", "tag": "#خرائط_سوريا", "slug": "syria-maps", "day": "دوري", "every": "خرائط", "logo": ("logo-maps.webp", 400, 171), "lw": 240,
              "about": "خريطة لكل محافظة سورية: مناطقها الإدارية ومساحاتها وأرقامها، في سلسلة من 14 محافظة."},
-    "tips": {"name": "معلومة تهمك", "tag": "#معلومة_تهمك", "slug": "good-to-know", "day": "دوري", "every": "فيديوهات توعوية",
+    "tips": {"name": "معلومة تهمك", "tag": "#معلومة_تهمك", "slug": "good-to-know", "day": "دوري", "every": "فيديوهات توعوية", "logo": ("logo-tips.webp", 300, 281), "lw": 150,
              "about": "معلومة عملية تهمك في حياتك اليومية، في فيديو قصير: ما حقك، وكيف تتصرف، وإلى أين تتجه."},
 }
 GRID_SERIES = ("numbers", "maps")   # 4:5 designs, shown as square-ish cards
@@ -678,7 +678,7 @@ def home(posts):
     body += series_band("diary", diary)
     body += series_band("here", here)
     if tips:
-        body += row(T("معلومة تهمك", "h2"), '<a href="/good-to-know/">كل الحلقات</a>', [card(p, False) for p in tips], "reels")
+        body += row(series_title(SERIES["tips"], "h2"), '<a href="/good-to-know/">كل الحلقات</a>', [card(p, False) for p in tips], "reels")
     if nums:
         body += row(series_title(SERIES["numbers"], "h2"), '<a href="/syria-in-numbers/">كل الإنفوغرافات</a>', [card(p, False) for p in nums], "nums")
     if albums:
