@@ -28,15 +28,17 @@ BIO = ("منصة سورية تهدف إلى نشر الوعي والإعلام �
 LICENSE_LINE = "أول منصة إعلامية مسجّلة لدى وزارة الإعلام السورية بعد التحرير"
 
 SERIES = {
-    "street": {"name": "سؤال الشارع", "tag": "#سوال_الشارع", "slug": "street-question", "day": "الاثنين", "every": "كل اثنين", "wd": 0,
+    "street": {"name": "سؤال الشارع", "tag": "#سوال_الشارع", "slug": "street-question", "day": "الاثنين", "every": "كل اثنين", "wd": 0, "logo": ("logo-street.webp", 400, 222), "lw": 230,
                "about": "ننزل إلى الشارع ونسأل الناس أسئلة محددة، ونسمع إجاباتهم كما هي. كل اثنين."},
-    "changed": {"name": "شو تغيّر", "tag": "#شو_تغير", "slug": "what-changed", "day": "الخميس", "every": "كل خميس", "wd": 3,
+    "changed": {"name": "شو تغيّر", "tag": "#شو_تغير", "slug": "what-changed", "day": "الخميس", "every": "كل خميس", "wd": 3, "logo": ("logo-changed.webp", 270, 255), "lw": 150,
                 "about": "نقارن بين ما كان في عهد النظام البائد وما صار بعد التحرير، في مختلف جوانب الحياة. كل خميس."},
-    "here": {"name": "كان هنا", "tag": "#كان_هنا", "slug": "was-here", "day": "دوري", "every": "من الفضاء عبر السنوات", "logo": "kan-huna.webp",
+    "diary": {"name": "يوميات سورية", "tag": "#يوميات_سورية", "slug": "syrian-diaries", "day": "دوري", "every": "كرتون ساخر", "logo": ("logo-diary.avif", 340, 332), "lw": 170,
+              "about": "شخصيات كرتونية من الحارة السورية تختلف على قضايا نعيشها كل يوم، في حوار قصير وساخر. شاهد الحلقة، وقل لنا: مع مَن أنت؟"},
+    "here": {"name": "كان هنا", "tag": "#كان_هنا", "slug": "was-here", "day": "دوري", "every": "من الفضاء عبر السنوات", "logo": ("kan-huna.webp", 720, 268), "lw": 300,
              "about": "المكان السوري نفسه من الفضاء عبر السنوات، من عام 2010 حتى أحدث صورة متاحة: ما الذي بقي منه وما الذي اختفى؟ ابحث عن شارعك أو مدرستك، وأرسلها إلى أهلك وجيرانك."},
-    "numbers": {"name": "سوريا بالأرقام", "tag": "#سوريا_بالارقام", "slug": "syria-in-numbers", "day": "دوري", "every": "إنفوغرافات",
+    "numbers": {"name": "سوريا بالأرقام", "tag": "#سوريا_بالارقام", "slug": "syria-in-numbers", "day": "دوري", "every": "إنفوغرافات", "logo": ("logo-numbers.webp", 480, 157), "lw": 290,
                 "about": "إحصائيات رسمية ومجتمعية وثقافية من داخل سوريا، في إنفوغراف يُقرأ بنظرة."},
-    "maps": {"name": "خرائط سوريا", "tag": "#خرائط_سوريا", "slug": "syria-maps", "day": "دوري", "every": "خرائط",
+    "maps": {"name": "خرائط سوريا", "tag": "#خرائط_سوريا", "slug": "syria-maps", "day": "دوري", "every": "خرائط", "logo": ("logo-maps.webp", 400, 171), "lw": 240,
              "about": "خريطة لكل محافظة سورية: مناطقها الإدارية ومساحاتها وأرقامها، في سلسلة من 14 محافظة."},
     "tips": {"name": "معلومة تهمك", "tag": "#معلومة_تهمك", "slug": "good-to-know", "day": "دوري", "every": "فيديوهات توعوية",
              "about": "معلومة عملية تهمك في حياتك اليومية، في فيديو قصير: ما حقك، وكيف تتصرف، وإلى أين تتجه."},
@@ -430,10 +432,13 @@ section.blk .next{margin:0 0 24px}
 .sub{font-size:22px;margin:8px 0 14px}
 .grid.wide{grid-template-columns:repeat(auto-fill,minmax(320px,1fr))}
 .grid.wide .card .th{aspect-ratio:16/9}
-.slogo{line-height:0}.slogo img{width:min(300px,64vw);height:auto}
-h1.slogo img{width:min(440px,86vw)}
+.slogo{line-height:0}.slogo img{width:min(var(--lw,300px),64vw);height:auto}
+h1.slogo img{width:min(calc(var(--lw,300px)*1.4),86vw)}
+.slide .slogo img{width:min(calc(var(--lw,300px)*.8),44vw)}
 .soon{background:var(--panel);border:1px solid var(--card);border-radius:20px;padding:32px;display:flex;flex-wrap:wrap;gap:32px;align-items:center}
-.soon .slogo{margin:0;flex:0 1 auto}.soon .slogo img{width:min(400px,72vw)}
+.soon .slogo{margin:0;flex:0 1 auto}.soon .slogo img{width:min(calc(var(--lw,300px)*1.4),72vw)}
+.soon .card{flex:0 0 200px}
+.soon .acts{display:flex;flex-wrap:wrap;gap:12px}
 .soon .tx{flex:1 1 320px;min-width:0;display:flex;flex-direction:column;gap:14px;align-items:flex-start}
 .soon p{margin:0;font-size:18px;color:var(--muted)}
 @media (prefers-reduced-motion:reduce){.slider .track{transition:none}}
@@ -552,8 +557,22 @@ def card(p, show_series=True):
 
 def series_title(s, tag):
     if s.get("logo"):
-        return f'<{tag} class="slogo"><img src="/{s["logo"]}" alt="{E(s["name"])}" width="720" height="268"></{tag}>'
+        src, w, h = s["logo"]
+        return (f'<{tag} class="slogo" style="--lw:{s["lw"]}px"><img src="/{src}" alt="{E(s["name"])}" width="{w}" height="{h}"></{tag}>')
     return T(s["name"], tag)
+
+def series_band(key, eps):
+    """Home-page block of a series: a row of episodes, or an intro band while it has fewer than 3."""
+    s = SERIES[key]
+    if not eps:
+        return soon(s)
+    link = f'<a href="/{s["slug"]}/">كل الحلقات</a>'
+    if len(eps) >= 3:
+        return row(series_title(s, "h2"), link, [card(p, False) for p in eps], "reels")
+    return (f'<section class="blk"><div class="wrap"><div class="soon">{series_title(s, "h2")}'
+            f'<div class="tx"><span class="tag">سلسلة جديدة</span><p>{E(s["about"])}</p><div class="acts">'
+            f'<a class="btn y" href="{eps[0]["href"]}">{PLAY_S}شاهد الحلقة</a><a class="btn o" href="/{s["slug"]}/">كل الحلقات</a></div></div>'
+            f'{"".join(card(p, False) for p in eps)}</div></div></section>')
 
 def soon(s):
     """Home-page band for a series that has no episodes yet."""
@@ -609,7 +628,7 @@ def slide(p, n, total):
         media = f'<a class="frame{" wide" if wide else ""}" href="{p["href"]}" aria-label="{E(p["title"])}">{img}<span class="play">{PLAY}</span></a>'
     return (f'<div class="slide{" wide" if wide else ""}" role="group" aria-roledescription="شريحة" aria-label="{n + 1} من {total}: {E(s["name"])}"'
             f'{"" if n == 0 else " inert"}><div class="wrap">'
-            f'<div class="txt"><span class="tag">الحلقة الجديدة · {E(s["name"])}</span>{T(p["title"], "h1" if n == 0 else "h2", "ttl")}'
+            f'<div class="txt">{series_title(s, "div")}<span class="tag">الحلقة الجديدة</span>{T(p["title"], "h1" if n == 0 else "h2", "ttl")}'
             f'{f"<p>{E(excerpt)}</p>" if excerpt else ""}<span class="when"><b>{E(s.get("every", ""))}</b> على دامسكا بلس</span>'
             f'<div class="acts"><a class="btn y" href="{p["href"]}">{PLAY_S}شاهد الحلقة</a>'
             f'<a class="btn o" href="/{s["slug"]}/">كل حلقات {E(s["name"])}</a></div></div>'
@@ -646,7 +665,8 @@ def home(posts):
                 + '</section>' + SLIDER_JS)
     else:
         hero = f"""<section class="hero"><div class="wrap"><div class="txt"><span class="tag">قريباً</span>{T("منصة سورية للإعلام الحر", "h1")}<p>{E(BIO)}</p></div></div></section>"""
-    reels = [p for p in posts if p["kind"] == "ريل" and p["id"] not in used and p["series"] not in ("tips", "here")][:10]
+    reels = [p for p in posts if p["kind"] == "ريل" and p["id"] not in used and p["series"] not in ("tips", "here", "diary")][:10]
+    diary = [p for p in posts if p["series"] == "diary"][:12]
     here = [p for p in posts if p["series"] == "here"][:12]
     tips = [p for p in posts if p["series"] == "tips"][:12]
     nums = [p for p in posts if p["series"] == "numbers"][:12]
@@ -655,18 +675,16 @@ def home(posts):
     body = hero
     if reels:
         body += row(T("أحدث الفيديوهات", "h2"), '<a href="/all/#فيديو">عرض الكل</a>', [card(p) for p in reels], "reels")
-    if here:
-        body += row(series_title(SERIES["here"], "h2"), '<a href="/was-here/">كل الحلقات</a>', [card(p, False) for p in here], "reels")
-    else:
-        body += soon(SERIES["here"])
+    body += series_band("diary", diary)
+    body += series_band("here", here)
     if tips:
         body += row(T("معلومة تهمك", "h2"), '<a href="/good-to-know/">كل الحلقات</a>', [card(p, False) for p in tips], "reels")
     if nums:
-        body += row(T("سوريا بالأرقام", "h2"), '<a href="/syria-in-numbers/">كل الإنفوغرافات</a>', [card(p, False) for p in nums], "nums")
+        body += row(series_title(SERIES["numbers"], "h2"), '<a href="/syria-in-numbers/">كل الإنفوغرافات</a>', [card(p, False) for p in nums], "nums")
     if albums:
         body += row(T("الألبومات", "h2"), '<a href="/all/#ألبوم">كل الألبومات</a>', [card(p, False) for p in albums], "nums")
     if maps:
-        body += row(T("خرائط سوريا", "h2"), '<a href="/syria-maps/">كل الخرائط</a>', [card(p, False) for p in maps], "nums")
+        body += row(series_title(SERIES["maps"], "h2"), '<a href="/syria-maps/">كل الخرائط</a>', [card(p, False) for p in maps], "nums")
     body += about_strip()
     page("/", "دامسكا بلس", body, current="/", ld=site_ld())
 
@@ -865,7 +883,7 @@ def main():
     OT = Outliner()
     shutil.rmtree(OUT, ignore_errors=True)
     os.makedirs(OUT)
-    for f in ("logo.svg", "logo.png", "share.png", "favicon.svg", "kan-huna.webp", "CNAME"):
+    for f in ("logo.svg", "logo.png", "share.png", "favicon.svg", "CNAME") + tuple(s["logo"][0] for s in SERIES.values() if s.get("logo")):
         if os.path.exists(os.path.join(ROOT, f)):
             shutil.copy(os.path.join(ROOT, f), OUT)
     if os.path.isdir(MEDIA):
