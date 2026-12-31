@@ -34,6 +34,8 @@ SERIES = {
                 "about": "نقارن بين ما كان في عهد النظام البائد وما صار بعد التحرير، في مختلف جوانب الحياة. كل خميس."},
     "diary": {"name": "يوميات سورية", "tag": "#يوميات_سورية", "slug": "syrian-diaries", "day": "دوري", "every": "كرتون ساخر", "logo": ("logo-diary.avif", 340, 332), "lw": 170,
               "about": "شخصيات كرتونية من الحارة السورية تختلف على قضايا نعيشها كل يوم، في حوار قصير وساخر. شاهد الحلقة، وقل لنا: مع مَن أنت؟"},
+    "qusasa": {"name": "قصاصة", "tag": "#قصاصة", "slug": "qusasa", "day": "دوري", "every": "حكايات قصيرة", "logo": ("logo-qusasa.avif", 400, 186), "lw": 250, "plain": True,
+               "about": "حكايات قصيرة من ذاكرة سوريا: ألقاب وحرف وأماكن نعرف أسماءها، ونروي قصتها."},
     "here": {"name": "كان هنا", "tag": "#كان_هنا", "slug": "was-here", "day": "دوري", "every": "من الفضاء عبر السنوات", "logo": ("kan-huna.webp", 720, 268), "lw": 300,
              "about": "المكان السوري نفسه من الفضاء عبر السنوات، من عام 2010 حتى أحدث صورة متاحة: ما الذي بقي منه وما الذي اختفى؟ ابحث عن شارعك أو مدرستك، وأرسلها إلى أهلك وجيرانك."},
     "numbers": {"name": "سوريا بالأرقام", "tag": "#سوريا_بالارقام", "slug": "syria-in-numbers", "day": "دوري", "every": "إنفوغرافات", "logo": ("logo-numbers.webp", 480, 157), "lw": 290,
@@ -567,7 +569,7 @@ def series_band(key, eps):
     if not eps:
         return soon(s)
     link = f'<a href="/{s["slug"]}/">كل الحلقات</a>'
-    if len(eps) >= 3:
+    if len(eps) >= 3 or s.get("plain"):
         return row(series_title(s, "h2"), link, [card(p, False) for p in eps], "reels")
     return (f'<section class="blk"><div class="wrap"><div class="soon">{series_title(s, "h2")}'
             f'<div class="tx"><span class="tag">سلسلة جديدة</span><p>{E(s["about"])}</p><div class="acts">'
@@ -665,8 +667,9 @@ def home(posts):
                 + '</section>' + SLIDER_JS)
     else:
         hero = f"""<section class="hero"><div class="wrap"><div class="txt"><span class="tag">قريباً</span>{T("منصة سورية للإعلام الحر", "h1")}<p>{E(BIO)}</p></div></div></section>"""
-    reels = [p for p in posts if p["kind"] == "ريل" and p["id"] not in used and p["series"] not in ("tips", "here", "diary")][:10]
+    reels = [p for p in posts if p["kind"] == "ريل" and p["id"] not in used and p["series"] not in ("tips", "here", "diary", "qusasa")][:10]
     diary = [p for p in posts if p["series"] == "diary"][:12]
+    qusasa = [p for p in posts if p["series"] == "qusasa"][:12]
     here = [p for p in posts if p["series"] == "here"][:12]
     tips = [p for p in posts if p["series"] == "tips"][:12]
     nums = [p for p in posts if p["series"] == "numbers"][:12]
@@ -676,6 +679,7 @@ def home(posts):
     if reels:
         body += row(T("أحدث الفيديوهات", "h2"), '<a href="/all/#فيديو">عرض الكل</a>', [card(p) for p in reels], "reels")
     body += series_band("diary", diary)
+    body += series_band("qusasa", qusasa)
     body += series_band("here", here)
     if tips:
         body += row(series_title(SERIES["tips"], "h2"), '<a href="/good-to-know/">كل الحلقات</a>', [card(p, False) for p in tips], "reels")
